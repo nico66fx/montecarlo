@@ -167,7 +167,7 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
           <Field label="Slippage máx. ($/op)" hint="resta un aleatorio adverso">
             <input type="number" value={cfg.slippage} step={1} min={0} onChange={(e) => set('slippage', +e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Señales perdidas (%)" hint="ops que no se ejecutan">
+          <Field label="Operaciones perdidas (%)" hint="ops que no se ejecutan">
             <input type="number" value={cfg.dropPct} step={1} min={0} max={90} onChange={(e) => set('dropPct', +e.target.value)} className={inputClass} />
           </Field>
         </div>
@@ -247,7 +247,7 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
                   <span className="tnum text-2xl font-bold text-pos">{fmtPct(result.ret.p50, 1)}</span>
                   <span className="mt-1 max-w-xs text-xs text-ink3">
                     Al reordenar sin estresores, el retorno total no cambia (misma suma). Activa «Remuestreo», coste,
-                    slippage o señales perdidas para ver el abanico de retornos.
+                    slippage o operaciones perdidas para ver el abanico de retornos.
                   </span>
                 </div>
               )}
