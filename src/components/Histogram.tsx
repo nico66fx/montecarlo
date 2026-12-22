@@ -23,10 +23,10 @@ export function Histogram({ values, palette = 'sign', unit = '%', buckets = 28 }
           const h = max ? (b.count / max) * 100 : 0;
           const color =
             palette === 'dd'
-              ? '#f87171'
+              ? '#d9384c'
               : b.mid >= 0
-                ? '#34d399'
-                : '#f87171';
+                ? '#12a06a'
+                : '#d9384c';
           return (
             <div
               key={i}
@@ -37,7 +37,7 @@ export function Histogram({ values, palette = 'sign', unit = '%', buckets = 28 }
           );
         })}
       </div>
-      <div className="mt-1 flex justify-between text-xs text-slate-500 tnum">
+      <div className="mt-1 flex justify-between text-xs text-ink3 tnum">
         <span>{lo.toFixed(1)}{unit}</span>
         <span>{hi.toFixed(1)}{unit}</span>
       </div>

@@ -30,7 +30,8 @@ export function SpaghettiCanvas({ result, cfg, innerRef, height = 420 }: Props) 
       canvas.style.height = cssH + 'px';
       const ctx = canvas.getContext('2d')!;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cssW, cssH);
 
       const padL = 64,
         padR = 16,
@@ -60,8 +61,8 @@ export function SpaghettiCanvas({ result, cfg, innerRef, height = 420 }: Props) 
 
       // Rejilla + etiquetas Y.
       ctx.font = '11px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(148,163,184,0.6)';
-      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      ctx.fillStyle = '#5d6d84';
+      ctx.strokeStyle = 'rgba(8,17,31,0.07)';
       ctx.lineWidth = 1;
       const ticks = 5;
       for (let t = 0; t <= ticks; t++) {
@@ -84,7 +85,7 @@ export function SpaghettiCanvas({ result, cfg, innerRef, height = 420 }: Props) 
           if (i === 0) ctx.moveTo(xx, yy);
           else ctx.lineTo(xx, yy);
         }
-        ctx.strokeStyle = 'rgba(96,165,250,0.06)';
+        ctx.strokeStyle = 'rgba(21,68,224,0.07)';
         ctx.stroke();
       }
 
@@ -100,7 +101,7 @@ export function SpaghettiCanvas({ result, cfg, innerRef, height = 420 }: Props) 
         ctx.lineTo(x(i), y(result.band.p5[i]));
       }
       ctx.closePath();
-      ctx.fillStyle = 'rgba(34,211,238,0.10)';
+      ctx.fillStyle = 'rgba(21,68,224,0.09)';
       ctx.fill();
 
       // Líneas de referencia (inicio / objetivo / suelo max DD estático).
@@ -116,12 +117,12 @@ export function SpaghettiCanvas({ result, cfg, innerRef, height = 420 }: Props) 
         ctx.fillStyle = color;
         ctx.fillText(label, cssW - padR - 70, y(v) - 4);
       };
-      refLine(result.account, 'rgba(148,163,184,0.5)', 'Inicio');
-      refLine(ruinEq, 'rgba(248,113,113,0.7)', `-${cfg.ruinThreshold}%`);
+      refLine(result.account, 'rgba(93,109,132,0.8)', 'Inicio');
+      refLine(ruinEq, '#c0283a', `-${cfg.ruinThreshold}%`);
 
       // Mediana (p50).
       ctx.setLineDash([]);
-      ctx.strokeStyle = '#22d3ee';
+      ctx.strokeStyle = '#1544e0';
       ctx.lineWidth = 2;
       ctx.beginPath();
       for (let i = 0; i < result.band.p50.length; i++) {
@@ -133,7 +134,7 @@ export function SpaghettiCanvas({ result, cfg, innerRef, height = 420 }: Props) 
       ctx.stroke();
 
       // Curva real del backtest.
-      ctx.strokeStyle = '#ffffff';
+      ctx.strokeStyle = '#08111f';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       for (let i = 0; i < result.original.length; i++) {
@@ -145,13 +146,13 @@ export function SpaghettiCanvas({ result, cfg, innerRef, height = 420 }: Props) 
       ctx.stroke();
 
       // Eje X.
-      ctx.fillStyle = 'rgba(148,163,184,0.6)';
+      ctx.fillStyle = '#5d6d84';
       ctx.fillText('0', padL, cssH - 8);
       ctx.fillText(`${n} ops`, cssW - padR - 40, cssH - 8);
 
       // Marca de agua (para la imagen compartible).
       ctx.font = '600 12px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(96,165,250,0.55)';
+      ctx.fillStyle = 'rgba(21,68,224,0.6)';
       ctx.fillText('nico66fx.github.io/montecarlo', padL + 4, padT + 14);
     };
 

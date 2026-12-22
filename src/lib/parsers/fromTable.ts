@@ -144,6 +144,8 @@ interface PendingIn {
   side: ReturnType<typeof parseSide>;
   symbol: string;
   lots: number;
+  commission: number;
+  swap: number;
 }
 
 /**
@@ -178,15 +180,16 @@ function tradesFromDeals(
 
     if (isIn && symbol) {
       const q = pending.get(symbol) ?? [];
-      q.push({ time, price, side, symbol, lots: Number.isFinite(lots) ? lots : 0 });
+      q.push({ time, price, side, symbol, lots: Number.isFinite(lots) ? lots : 0, commission: parseNumberOr0(get('commission')), swap: parseNumberOr0(get('swap')) });
       pending.set(symbol, q);
       continue;
     }
     if (isOut) {
       const q = pending.get(symbol);
       const entry = q && q.length ? q.shift()! : null;
-      const commission = parseNumberOr0(get('commission'));
-      const swap = parseNumberOr0(get('swap'));
+      // La comisión y el swap de la entrada también cuentan.
+      const commission = parseNumberOr0(get('commission')) + (entry?.commission ?? 0);
+      const swap = parseNumberOr0(get('swap')) + (entry?.swap ?? 0);
       const gross = parseNumberOr0(get('profit'));
       // En MT5 el deal "out" tiene tipo contrario a la posición; usamos el "in".
       trades.push({

@@ -111,7 +111,7 @@ const HEADER_SYNONYMS: Record<string, string[]> = {
   closeTime: ['close time', 'time close', 'hora cierre', 'fecha cierre', 'cierre'],
   deal: ['deal', 'order', 'ticket', 'orden', 'transaccion', 'transaction', 'position'],
   symbol: ['symbol', 'simbolo', 'instrumento', 'item', 'par'],
-  type: ['type', 'tipo', 'direccion', 'direction', 'action'],
+  type: ['type', 'tipo', 'action'],
   volume: ['volume', 'lots', 'size', 'volumen', 'lotes', 'lote'],
   price: ['price', 'precio'],
   openPrice: ['open price', 'price open', 'precio apertura'],

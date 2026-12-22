@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 type Tone = 'brand' | 'pos' | 'neg' | 'neutral';
 
 const TONES: Record<Tone, string> = {
-  brand: 'bg-brand/15 text-brand border-brand/30',
-  pos: 'bg-pos/15 text-pos border-pos/30',
-  neg: 'bg-neg/15 text-neg border-neg/30',
-  neutral: 'bg-white/5 text-slate-300 border-white/10',
+  brand: 'bg-brand/[0.07] text-brand-600 border-brand/20',
+  pos: 'bg-pos/[0.08] text-pos border-pos/20',
+  neg: 'bg-neg/[0.07] text-neg border-neg/20',
+  neutral: 'bg-ink/5 text-ink2 border-ink/10',
 };
 
 export function Badge({

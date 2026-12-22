@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ParseResult } from './types';
-import { Nav } from './components/Nav';
 import { FileDrop } from './components/FileDrop';
 import { Card } from './components/Card';
 import { StatCard } from './components/StatCard';
 import { Badge } from './components/Badge';
 import { SpaghettiCanvas } from './components/SpaghettiCanvas';
 import { Histogram } from './components/Histogram';
-import { CommunityCTA } from './components/CommunityCTA';
+import { Barra, CommunityCTA, Ico, Pie } from './components/Marco';
 import { ScrollProgress } from './components/ScrollFx';
-import { LINKS } from './lib/links';
 import { fmtNum, fmtPct } from './lib/format';
 import {
   DEFAULT_MC,
@@ -42,47 +40,55 @@ function useMCWorker() {
 }
 
 const inputClass =
-  'rounded-lg border border-white/10 bg-surface-2 px-3 py-1.5 text-sm text-white focus:border-brand focus:outline-none';
+  'campo';
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-xs font-medium uppercase tracking-wider text-slate-400">{label}</label>
+      <label className="text-xs font-medium uppercase tracking-wider text-ink2">{label}</label>
       {children}
-      {hint && <span className="text-[11px] text-slate-500">{hint}</span>}
+      {hint && <span className="text-[11px] text-ink3">{hint}</span>}
     </div>
   );
 }
 
 function Landing({ onLoaded }: { onLoaded: (r: ParseResult) => void }) {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <div className="mb-10 text-center">
-        <div className="eyebrow mb-3 text-accent-400">Test de robustez · by nico66fx</div>
-        <h1 className="text-4xl font-extrabold text-white sm:text-5xl">
-          Monte <span className="text-gradient">Carlo</span> de tu estrategia
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-          Tu backtest es solo <strong className="text-slate-200">una</strong> de las miles de historias posibles.
-          Barajamos tus operaciones <strong className="text-slate-200">miles de veces</strong> para enseñarte el
-          abanico real de resultados y, sobre todo, el <strong className="text-slate-200">drawdown que de verdad
-          debes esperar</strong>. Esto es lo que tu curva bonita no te cuenta.
-        </p>
-      </div>
-      <FileDrop onLoaded={onLoaded} />
-      <div className="mt-12">
+    <>
+      <section className="hero">
+        <div className="wrap hero__dos">
+          <div>
+            <span className="eyebrow">Monte Carlo · test de robustez</span>
+            <h1>
+              El drawdown <span>que tu backtest no enseña</span>
+            </h1>
+            <p className="hero__sub">
+              Tu backtest es solo <strong>una</strong> de las miles de historias posibles. Barajamos tus operaciones{' '}
+              <strong>miles de veces</strong> para enseñarte el abanico real de resultados y la caída que de verdad
+              debes esperar.
+            </p>
+            <ul className="puntos">
+              <li><Ico n="candado" /> 100 % en tu navegador</li>
+              <li><Ico n="curva" /> Hasta 5.000 simulaciones</li>
+              <li><Ico n="lista" /> Gratis</li>
+            </ul>
+          </div>
+          <FileDrop onLoaded={onLoaded} />
+        </div>
+      </section>
+      <div className="wrap">
         <CommunityCTA />
       </div>
-    </div>
+    </>
   );
 }
 
 function DDNum({ label, value, tone }: { label: string; value: string; tone: 'white' | 'cyan' | 'red' }) {
-  const c = tone === 'white' ? 'text-white' : tone === 'cyan' ? 'text-accent-400' : 'text-neg';
+  const c = tone === 'white' ? 'text-ink' : tone === 'cyan' ? 'text-brand' : 'text-neg';
   return (
     <div>
-      <div className="text-xs uppercase tracking-wider text-slate-400">{label}</div>
-      <div className={`tnum mt-0.5 text-3xl font-extrabold sm:text-4xl ${c}`}>{value}</div>
+      <div className="flex min-h-[2.4em] items-end text-[11px] uppercase leading-tight tracking-wider text-ink2 sm:min-h-0 sm:text-xs">{label}</div>
+      <div className={`tnum mt-0.5 text-xl font-bold sm:text-4xl ${c}`}>{value}</div>
     </div>
   );
 }
@@ -119,10 +125,22 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
   const lucky = result && result.originalDDPercentile < 20;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+    <div className="wrap space-y-6 py-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl text-ink sm:text-3xl">Monte Carlo de tu estrategia</h1>
+          <p className="truncate text-sm text-ink3">
+            {data.meta.fileName} · {profits.length} operaciones
+          </p>
+        </div>
+        <button onClick={onReset} className="btn-mini">
+          <Ico n="subir" /> Cargar otro
+        </button>
+      </div>
+
       {/* Controles */}
       <Card>
-        <h3 className="mb-3 font-semibold text-brand-400">Configuración</h3>
+        <h3 className="mb-3 font-semibold text-brand">Configuración</h3>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           <Field label="Método" hint={cfg.method === 'shuffle' ? 'mismo set, otro orden' : 'con reemplazo'}>
             <select value={cfg.method} onChange={(e) => set('method', e.target.value as ResampleMethod)} className={inputClass}>
@@ -159,13 +177,12 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
         <>
           {/* Hero: reality check del drawdown */}
           <Card className="relative overflow-hidden">
-            <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-brand/20 blur-3xl" />
             <div className="relative">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="eyebrow text-accent-400">El drawdown que deberías esperar</div>
+                <div className="eyebrow !mb-0">El drawdown que deberías esperar</div>
                 <div className="flex items-center gap-2">
                   <Badge tone={verdict.tone}>{verdict.label}</Badge>
-                  <button onClick={downloadImage} className="btn-primary print:hidden text-sm">Descargar imagen</button>
+                  <button onClick={downloadImage} className="btn-primary btn--sm print:hidden">Descargar imagen</button>
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-4">
@@ -173,10 +190,10 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
                 <DDNum label="Típico (mediana)" value={`-${fmtNum(result.dd.p50, 1)}%`} tone="cyan" />
                 <DDNum label="Peor caso (5%)" value={`-${fmtNum(result.dd.p95, 1)}%`} tone="red" />
               </div>
-              <p className="mt-3 max-w-3xl text-sm text-slate-400">
-                Tu backtest marcó <strong className="text-slate-200">-{fmtNum(result.originalMaxDD, 1)}%</strong> de
+              <p className="mt-3 max-w-3xl text-sm text-ink2">
+                Tu backtest marcó <strong className="text-ink">-{fmtNum(result.originalMaxDD, 1)}%</strong> de
                 drawdown, pero {cfg.method === 'shuffle' ? 'reordenando' : 'remuestreando'} las mismas operaciones lo
-                normal es <strong className="text-accent-400">-{fmtNum(result.dd.p50, 1)}%</strong> y en el 5% de los
+                normal es <strong className="text-brand">-{fmtNum(result.dd.p50, 1)}%</strong> y en el 5% de los
                 peores casos llegarías a <strong className="text-neg">-{fmtNum(result.dd.p95, 1)}%</strong>.
                 {lucky && (
                   <> Además, tu backtest tuvo un orden <strong className="text-neg">afortunado</strong> (percentil
@@ -189,16 +206,16 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
           {/* Maraña */}
           <Card>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-semibold text-white">Abanico de {fmtNum(cfg.numSims, 0)} simulaciones</h3>
-              <div className="flex flex-wrap gap-3 text-xs text-slate-400">
-                <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-white" /> Backtest real</span>
-                <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-accent-400" /> Mediana</span>
-                <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-brand/40" /> Cono 5–95%</span>
+              <h3 className="font-semibold text-ink">Abanico de {fmtNum(cfg.numSims, 0)} simulaciones</h3>
+              <div className="flex flex-wrap gap-3 text-xs text-ink2">
+                <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-ink" /> Backtest real</span>
+                <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-brand" /> Mediana</span>
+                <span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-brand/20" /> Cono 5–95%</span>
               </div>
             </div>
             <SpaghettiCanvas result={result} cfg={cfg} innerRef={canvasRef} />
-            <p className="mt-2 text-xs text-slate-500">
-              Cada hilo es una "vida paralela" de tu sistema. Si la curva blanca real va pegada al borde de arriba del
+            <p className="mt-2 text-xs text-ink3">
+              Cada hilo es una «vida paralela» de tu sistema. Si la curva negra (la real) va pegada al borde de arriba del
               abanico, tu backtest tuvo suerte con el orden de las operaciones.
             </p>
           </Card>
@@ -220,16 +237,16 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
           <div className="grid gap-6 lg:grid-cols-2">
             <Card>
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="font-semibold text-white">Distribución de retornos</h3>
+                <h3 className="font-semibold text-ink">Distribución de retornos</h3>
                 <Badge tone="neutral">mediana {fmtPct(result.ret.p50, 1)}</Badge>
               </div>
               {returnsVary ? (
                 <Histogram values={result.finalReturns} palette="sign" />
               ) : (
-                <div className="flex h-36 flex-col items-center justify-center text-center text-sm text-slate-400">
+                <div className="flex h-36 flex-col items-center justify-center text-center text-sm text-ink2">
                   <span className="tnum text-2xl font-bold text-pos">{fmtPct(result.ret.p50, 1)}</span>
-                  <span className="mt-1 max-w-xs text-xs text-slate-500">
-                    Al reordenar sin estresores, el retorno total no cambia (misma suma). Activa "Remuestreo", coste,
+                  <span className="mt-1 max-w-xs text-xs text-ink3">
+                    Al reordenar sin estresores, el retorno total no cambia (misma suma). Activa «Remuestreo», coste,
                     slippage o señales perdidas para ver el abanico de retornos.
                   </span>
                 </div>
@@ -237,15 +254,15 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
             </Card>
             <Card delay={60}>
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="font-semibold text-white">Distribución de Max Drawdown</h3>
+                <h3 className="font-semibold text-ink">Distribución de Max Drawdown</h3>
                 <Badge tone="neg">peor {fmtPct(result.dd.max, 1)}</Badge>
               </div>
               <Histogram values={result.maxDDs} palette="dd" unit="%" />
             </Card>
           </div>
 
-          <p className="rounded-xl border border-white/10 bg-surface/40 px-4 py-3 text-xs text-slate-500">
-            ⚠️ Monte Carlo asume que tus operaciones son intercambiables y reordena/remuestrea su secuencia. Es una
+          <p className="rounded-[14px] border border-ink/10 bg-surface px-4 py-3 text-xs text-ink3">
+            Monte Carlo asume que tus operaciones son intercambiables y reordena/remuestrea su secuencia. Es una
             aproximación de robustez (no modela cambios de régimen ni correlación temporal). Contenido educativo, no
             asesoramiento financiero.
           </p>
@@ -257,15 +274,10 @@ function Dashboard({ data, onReset }: { data: ParseResult; onReset: () => void }
       )}
 
       {!result && (
-        <div className="flex items-center gap-2 text-sm text-slate-400">
+        <div className="flex items-center gap-2 text-sm text-ink2">
           <span className="live-dot" /> {running ? 'Simulando…' : 'Preparando…'}
         </div>
       )}
-
-      <p className="text-center text-xs text-slate-600">
-        {data.meta.fileName} · {profits.length} operaciones ·{' '}
-        <button onClick={onReset} className="underline hover:text-slate-400">cargar otro</button>
-      </p>
     </div>
   );
 }
@@ -275,24 +287,13 @@ export default function App() {
   return (
     <div className="flex min-h-full flex-col">
       <ScrollProgress />
-      <Nav hasData={!!data} onReset={() => setData(null)} fileName={data?.meta.fileName} />
+      <Barra actual="montecarlo" />
       <main className="flex-1">
         {data ? <Dashboard data={data} onReset={() => setData(null)} /> : <Landing onLoaded={setData} />}
       </main>
-      <footer className="border-t border-white/10 px-4 py-8 text-center text-xs text-slate-500 sm:px-6">
-        <div className="mx-auto mb-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <a href="https://nico66fx.github.io/tools/" className="font-semibold text-slate-300 hover:text-brand-400">Más herramientas</a>
-          <span className="text-slate-700">·</span>
-          <a href={LINKS.site} target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-300 hover:text-brand-400">nico66fx.github.io</a>
-          <span className="text-slate-700">·</span>
-          <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-300 hover:text-accent-400">Telegram</a>
-        </div>
-        <p className="mx-auto max-w-3xl">
-          <strong className="text-slate-400">Aviso:</strong> contenido educativo. Resultados pasados no garantizan
-          resultados futuros. No es asesoramiento financiero.
-        </p>
-        <p className="mt-2 text-slate-600">🔒 100% local · tu backtest nunca sale de tu equipo · by nico66fx</p>
-      </footer>
+      <Pie>
+        Contenido educativo. Los resultados pasados no garantizan resultados futuros. No es asesoramiento financiero.
+      </Pie>
     </div>
   );
 }

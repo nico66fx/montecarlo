@@ -148,7 +148,7 @@ export function parseHtml(html: string, fileName: string): ParseResult {
   }
 
   const text = (doc.body?.textContent ?? '').toLowerCase();
-  const isMt5 = text.includes('metatrader 5') || text.includes('deals') || tables.some((t) => t.flat().some((c) => /direction|direccion/i.test(String(c ?? ''))));
+  const isMt5 = text.includes('metatrader 5') || text.includes('deals') || text.includes('transacciones') || tables.some((t) => t.flat().some((c) => /direction|direccion/i.test(normHeader(String(c ?? '')))));
   const source: ReportMeta['source'] = isMt5 ? 'mt5-html' : 'mt4-html';
   const meta = extractMeta(doc, fileName, source);
   const warnings: string[] = [];
